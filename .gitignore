@@ -1,0 +1,21 @@
+# Build output
+target/
+*.class
+
+# Database files
+*.db
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# Runtime output
+Items.csv
+
+# Dependencies (managed by Maven)
+lib/
+
+# OS
+.DS_Store
+Thumbs.db
