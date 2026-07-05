@@ -11,6 +11,14 @@ Iteemo is a software engineering portfolio project that demonstrates the practic
 - **Demonstrate Generic Programming:** Use Java Generics (`<E>`, `<TKey, Value>`) to ensure type safety and reusability across all custom structures.
 - **Build a Realistic Application:** Integrate these structures into an interactive console application that performs CRUD operations and persists data to a SQLite database.
 
+## Design Principles
+
+- **Implement core data structures from scratch.**
+- **Separate business logic from persistence.**
+- **Favor reusable components.**
+- **Keep implementations generic where possible.**
+- **Write maintainable, modular Java code.**
+
 ## Features
 
 - **Item Management:** Create, read, update, and delete items with attributes like ID, name, description, category, and priority.
@@ -22,6 +30,16 @@ Iteemo is a software engineering portfolio project that demonstrates the practic
 
 ## Architecture
 
+**Application Flow:**
+```mermaid
+graph TD
+    User --> ConsoleMenu
+    ConsoleMenu --> ItemManager
+    ItemManager --> CustomDataStructures[Custom Data Structures]
+    CustomDataStructures -.-> SQLite
+```
+
+**Component Architecture:**
 ```mermaid
 graph TD
     UI[Main / ConsoleMenu] --> IM[ItemManager]
@@ -37,12 +55,12 @@ graph TD
 
 The core of this project lies in the `com.iteemo` package, containing the following custom implementations:
 
-| Structure | Implementation Details | Time Complexity (Key Ops) |
-| :--- | :--- | :--- |
-| **Doubly Linked List** | `DLL<E>` implements `ILinkedList<E>`. Maintains `head`, `tail`, and `size`. Supports direct node removal for O(1) deletions. | Insert: O(1)<br>Delete (by node): O(1)<br>Search: O(n) |
-| **AVL Binary Search Tree** | `BinarySearchTree<K,V>` implements `IBinarySearchTree<K,V>`. Self-balances via left/right rotations on both insertion and deletion to guarantee logarithmic height. | Insert: O(log n)<br>Delete: O(log n)<br>Search: O(log n) |
-| **Priority Queue** | `LinkedPriorityQueue<E>` implements `IPriorityQueue<E>`. Backed by a sorted singly-linked list (`PQNode`). | Insert: O(n)<br>Peek Max: O(1)<br>Remove Max: O(1) |
-| **Stack** | `MyStack<E>` implements `IStack<E>`. Backed by a singly-linked list (`SNode`). | Push: O(1)<br>Pop: O(1)<br>Peek: O(1) |
+| Structure | Purpose | Implementation Details | Time Complexity (Key Ops) |
+| :--- | :--- | :--- | :--- |
+| **Doubly Linked List** | Ordered item traversal | `DLL<E>` implements `ILinkedList<E>`. Maintains `head`, `tail`, and `size`. Supports direct node removal for O(1) deletions. | Insert: O(1)<br>Delete (by node): O(1)<br>Search: O(n) |
+| **AVL Binary Search Tree** | Fast item lookup by ID | `BinarySearchTree<K,V>` implements `IBinarySearchTree<K,V>`. Self-balances via left/right rotations on both insertion and deletion to guarantee logarithmic height. | Insert: O(log n)<br>Delete: O(log n)<br>Search: O(log n) |
+| **Priority Queue** | Retrieve items based on importance | `LinkedPriorityQueue<E>` implements `IPriorityQueue<E>`. Backed by a sorted singly-linked list (`PQNode`). | Insert: O(n)<br>Peek Max: O(1)<br>Remove Max: O(1) |
+| **Stack** | Undo functionality | `MyStack<E>` implements `IStack<E>`. Backed by a singly-linked list (`SNode`). | Push: O(1)<br>Pop: O(1)<br>Peek: O(1) |
 
 ## Design Decisions & Engineering Challenges
 
@@ -50,8 +68,17 @@ The core of this project lies in the `com.iteemo` package, containing the follow
    Standard BST deletion is straightforward, but maintaining AVL balance required implementing recursive height updates and rotation checks traveling back up the tree from the point of deletion.
 2. **Encapsulation of Nodes:** 
    Initially, the `ItemManager` manipulated `DLLNode` pointers directly. This was refactored by adding a `removeNode(DLLNode<E>)` method to the `DLL` class, ensuring the linked list manages its own state and invariants (like `size`).
-3. **Database Integration:**
-   The SQLite database is used strictly for persistence between sessions. In-memory operations are performed entirely on the custom data structures to demonstrate their capabilities, rather than relying on SQL queries for lookups and sorting.
+3. **Database Integration (Why SQLite?):**
+   SQLite acts purely as the persistence layer. All searching, sorting, prioritization, and undo functionality rely entirely on the custom data structures implemented in memory. SQLite was chosen because it's a lightweight, embedded database that requires no server setup, allowing the project to focus entirely on software engineering and data structures rather than database administration.
+
+## Testing
+
+The project contains a comprehensive suite of JUnit 5 tests covering:
+- **Data structure correctness:** Verification of AVL rotations, DLL pointer manipulation, and Queue/Stack LIFO/FIFO behaviors.
+- **ItemManager functionality:** Ensuring accurate CRUD operations and interactions between data structures.
+- **Undo operations:** Guaranteeing the stack accurately restores deleted states.
+- **Edge cases:** Handling empty structures, invalid inputs, and duplicate additions.
+- **Regression testing:** Preventing future changes from breaking core structural logic.
 
 ## Project Structure
 
@@ -109,6 +136,11 @@ mvn exec:java
 
 ## Future Improvements
 
-- Replace the `LinkedPriorityQueue` (which has O(n) insertion) with a custom **Min/Max Heap** backed by a dynamic array for O(log n) insertions.
-- Implement a custom **HashMap** to cache frequent search queries.
-- Expand JUnit test coverage to include more edge cases for the AVL tree rotations.
+- **Command Pattern for Undo:** Implement a proper command pattern to allow unlimited undo/redo history.
+- **Persistent Transaction History:** Save undo history across sessions.
+- **Data Export:** Add JSON export/import functionality.
+- **Graphical Interface:** Develop a desktop UI using JavaFX.
+- **REST API:** Transition the backend to a Spring Boot REST API for web or mobile client support.
+- **Scalability Enhancements:** Replace the `LinkedPriorityQueue` (which has O(n) insertion) with a custom **Min/Max Heap** backed by a dynamic array for O(log n) insertions, and implement a custom **HashMap** to cache frequent search queries.
+- **Plugin Architecture:** Add support for external modules or dynamic item types.
+- **Multi-user Support:** Add authentication and concurrent access handling.
