@@ -1,4 +1,29 @@
-# Iteemo: Custom Data Structures Portfolio Project
+<div align="center">
+
+# Iteemo
+
+**Custom Data Structures Item Management System**
+
+CLI item management application built with Java 17, custom generic data structures, SQLite, and JUnit 5.
+
+<p>
+  <img src="https://img.shields.io/badge/Java-17-ED8B00?style=flat-square&logo=openjdk&logoColor=white" alt="Java 17" />
+  <img src="https://img.shields.io/badge/Maven-3.6+-C71A36?style=flat-square&logo=apachemaven&logoColor=white" alt="Maven 3.6+" />
+  <img src="https://img.shields.io/badge/SQLite-3.46-003B57?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite 3.46" />
+  <img src="https://img.shields.io/badge/JUnit%205-5.10-25A162?style=flat-square&logo=junit5&logoColor=white" alt="JUnit 5.10" />
+</p>
+
+<p>
+  <a href="#overview">Overview</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#architecture">Architecture</a> ·
+  <a href="#custom-data-structures">Data structures</a> ·
+  <a href="#testing">Testing</a> ·
+  <a href="#screenshots">Screenshots</a> ·
+  <a href="#installation--running">Quick start</a>
+</p>
+
+</div>
 
 ## Overview
 
