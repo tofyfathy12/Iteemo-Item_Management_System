@@ -19,3 +19,6 @@ lib/
 # OS
 .DS_Store
 Thumbs.db
+
+# Generated Javadoc
+/docs/
